@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Enhancer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <h1>YouTube Enhancer</h1>
+  </div>
+  
+  <div class="tabs">
+    <button class="tab-button active" data-tab="playback">Playback</button>
+    <button class="tab-button" data-tab="interface">Interface</button>
+    <button class="tab-button" data-tab="themes">Themes</button>
+    <button class="tab-button" data-tab="adblock">Ad Block</button>
+  </div>
+  
+  <div class="tab-content">
+    <!-- Playback Tab -->
+    <div class="tab-panel active" id="playback-panel">
+      <h2>Playback Controls</h2>
+      
+      <div class="control-group">
+        <label>Playback Speed</label>
+        <div class="speed-buttons">
+          <button class="speed-button" data-speed="0.25">0.25x</button>
+          <button class="speed-button" data-speed="0.5">0.5x</button>
+          <button class="speed-button" data-speed="0.75">0.75x</button>
+          <button class="speed-button active" data-speed="1">1x</button>
+          <button class="speed-button" data-speed="1.25">1.25x</button>
+          <button class="speed-button" data-speed="1.5">1.5x</button>
+          <button class="speed-button" data-speed="1.75">1.75x</button>
+          <button class="speed-button" data-speed="2">2x</button>
+        </div>
+      </div>
+      
+      <div class="control-group buttons">
+        <button id="frame-back">◀ Frame</button>
+        <button id="frame-forward">Frame ▶</button>
+      </div>
+      
+      <div class="control-group">
+        <label>Loop Section</label>
+        <div class="loop-controls">
+          <div class="loop-inputs">
+            <input type="text" id="loop-start" placeholder="Start (0:00)">
+            <span>to</span>
+            <input type="text" id="loop-end" placeholder="End (1:00)">
+          </div>
+          <div class="loop-buttons">
+            <button id="set-loop">Set Loop</button>
+            <button id="clear-loop">Clear</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="control-group buttons">
+        <button id="pip-button">Picture-in-Picture</button>
+      </div>
+      
+      <div class="control-group buttons">
+        <button id="player-size-default">Default Size</button>
+        <button id="player-size-theater">Theater Mode</button>
+        <button id="player-size-fullscreen">Fullscreen</button>
+      </div>
+      
+      <div class="settings-group">
+        <div class="setting">
+          <label for="autoHD">Auto HD</label>
+          <input type="checkbox" id="autoHD" class="toggle" checked>
+        </div>
+        
+        <div class="setting">
+          <label for="disableAutoplay">Disable Autoplay</label>
+          <input type="checkbox" id="disableAutoplay" class="toggle" checked>
+        </div>
+        
+        <div class="setting">
+          <label for="autoPause">Auto-Pause on Tab Switch</label>
+          <input type="checkbox" id="autoPause" class="toggle" checked>
+        </div>
+        
+        <div class="setting">
+          <label for="scrollPause">Pause When Scrolled Away</label>
+          <input type="checkbox" id="scrollPause" class="toggle" checked>
+        </div>
+        
+        <div class="setting">
+          <label for="repeatVideo">Repeat Video</label>
+          <input type="checkbox" id="repeatVideo" class="toggle">
+        </div>
+      </div>
+    </div>
+    
+    <!-- Interface Tab -->
+    <div class="tab-panel" id="interface-panel">
+      <h2>Interface Customization</h2>
+      
+      <div class="settings-group">
+        <div class="setting">
+          <label for="hideSidebar">Hide Sidebar</label>
+          <input type="checkbox" id="hideSidebar" class="toggle" checked>
+        </div>
+        
+        <div class="setting">
+          <label for="hideComments">Hide Comments</label>
+          <input type="checkbox" id="hideComments" class="toggle" checked>
+        </div>
+        
+        <div class="setting">
+          <label for="hideSuggestions">Hide Suggested Videos</label>
+          <input type="checkbox" id="hideSuggestions" class="toggle" checked>
+        </div>
+        
+        <div class="setting">
+          <label for="hideEndscreens">Hide End Screens</label>
+          <input type="checkbox" id="hideEndscreens" class="toggle" checked>
+        </div>
+        
+        <div class="setting">
+          <label for="hideAnnotations">Hide Annotations</label>
+          <input type="checkbox" id="hideAnnotations" class="toggle" checked>
+        </div>
+        
+        <div class="setting">
+          <label for="hideShorts">Hide Shorts</label>
+          <input type="checkbox" id="hideShorts" class="toggle" checked>
+        </div>
+        
+        <div class="setting">
+          <label for="hideLiveChat">Hide Live Chat</label>
+          <input type="checkbox" id="hideLiveChat" class="toggle" checked>
+        </div>
+        
+        <div class="setting">
+          <label for="collapseDescription">Auto-Collapse Description</label>
+          <input type="checkbox" id="collapseDescription" class="toggle" checked>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Themes Tab -->
+    <div class="tab-panel" id="themes-panel">
+      <h2>Theme Settings</h2>
+      
+      <div class="settings-group">
+        <div class="setting">
+          <label for="darkMode">Dark Mode</label>
+          <input type="checkbox" id="darkMode" class="toggle" checked>
+        </div>
+        
+        <div class="setting color-picker">
+          <label for="themeColor">Theme Color</label>
+          <input type="color" id="themeColor" value="#000000">
+        </div>
+      </div>
+      
+      <div class="theme-presets">
+        <h3>Theme Presets</h3>
+        <div class="preset-buttons">
+          <button class="preset-button" data-color="#FF0000">YouTube Red</button>
+          <button class="preset-button" data-color="#3EA6FF">Blue</button>
+          <button class="preset-button" data-color="#6C3483">Purple</button>
+          <button class="preset-button" data-color="#27AE60">Green</button>
+          <button class="preset-button" data-color="#F39C12">Orange</button>
+          <button class="preset-button" data-color="#E74C3C">Red</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Ad Block Tab -->
+    <div class="tab-panel" id="adblock-panel">
+      <h2>Ad Blocking</h2>
+      
+      <div class="settings-group">
+        <div class="setting">
+          <label for="blockAds">Block YouTube Ads</label>
+          <input type="checkbox" id="blockAds" class="toggle" checked>
+        </div>
+      </div>
+      
+      <div class="adblock-info">
+        <p>Blocks the following types of ads:</p>
+        <ul>
+          <li>Video ads</li>
+          <li>Banner ads</li>
+          <li>Overlay ads</li>
+          <li>Sponsored cards</li>
+          <li>Promoted videos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <div class="footer">
+    <p class="brand-footer">Chunduri Private Limited</p>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
